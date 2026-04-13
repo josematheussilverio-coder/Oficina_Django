@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Papelaria Criativa</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <h1>Papelaria Online</h1>
+        <ul>
+            <li><a href="{% url 'home' %}">Início</a></li>
+            <li><a href="{% url 'lista_produtos' %}">Produtos</a></li>
+        </ul>
+    </nav>
+
+    <hr>
+
+    <div style="padding: 20px;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px;">
+    <h2>Bem-vindo à Papelaria Criativa! ✏️📓</h2>
+    <p>Encontre os melhores cadernos, canetas e materiais de escritório.</p>
+    <br>
+    <a href="{% url 'lista_produtos' %}" style="padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px;">
+        Ver Catálogo de Produtos
+    </a>
+</div>
+{% endblock %}

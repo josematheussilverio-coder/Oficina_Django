@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Nosso Catálogo</h2>
+
+<a href="{% url 'home' %}">← Voltar para início</a>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+    {% for produto in produtos %}
+    <div class="card-produto" style="border: 1px solid #ccc; padding: 15px; width: 200px;">
+        
+        {% if produto.imagem %}
+            <img src="{{ produto.imagem.url }}" width="150">
+        {% endif %}
+        
+        <h3>{{ produto.nome }}</h3>
+        <p>{{ produto.descricao }}</p>
+        <p><strong>Preço:</strong> R$ {{ produto.preco }}</p>
+        <p>Estoque: {{ produto.estoque }} unidades</p>
+        
+        <button disabled>Comprar (simulação)</button>
+
+    </div>
+
+    {% empty %}
+    <p>Nenhum produto cadastrado no momento.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}
